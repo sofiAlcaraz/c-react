@@ -21,7 +21,19 @@ function App() {
           <Route
             path="/"
             element={
-              <Typography variant="h1" component="h1">
+              <Typography
+                variant="h2"
+                component="h2"
+                sx={{
+                  fontSize: {
+                    xs: "2rem",
+                    sm: "2.5rem",
+                    md: "3.75rem",
+                  },
+                  textAlign: "center",
+                  overflowWrap: "break-word",
+                }}
+              >
                 Bienvenido a Sophia
               </Typography>
             }
