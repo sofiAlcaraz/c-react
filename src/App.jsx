@@ -17,7 +17,7 @@ function App() {
     <>
       <Routes>
         <Route element={<PublicLayout />}>
-          <Route path="/" element={<h1>Bienvenido</h1>} />
+          <Route path="/" element={<h1>Bienvenido a Sophia</h1>} />
           <Route path="/products" element={<ItemListContainer />} />
           <Route path="/cart" element={<CartView />} />
           <Route path="/products/:id" element={<ItemDetailContainer />} />
