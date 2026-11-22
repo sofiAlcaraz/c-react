@@ -4,6 +4,7 @@ import ItemList from "../ItemList/ItemList";
 import { getByCategory } from "../../services/productsService";
 import { useParams } from "react-router-dom";
 import ContentFilterContainer from "../ContentFilterContainer/ContentFilterContainer";
+import { Box, Typography } from "@mui/material";
 
 const ItemListContainer = () => {
   const { category } = useParams();
@@ -23,11 +24,22 @@ const ItemListContainer = () => {
   if (error) return <p>No se encontraron productos</p>;
 
   return (
-    <section className="section-produsts-list">
+    <Box component={"section"} sx={{ width: "100%" }}>
       <ContentFilterContainer />
-      <h1>Productos</h1>
+      <Typography
+        variant="h2"
+        component="h2"
+        sx={{
+          display: "flex",
+          paddingBottom: "3rem",
+          justifyContent: "center",
+          alignItems: "center",
+        }}
+      >
+        Productos
+      </Typography>
       <ItemList products={products} />
-    </section>
+    </Box>
   );
 };
 export default ItemListContainer;

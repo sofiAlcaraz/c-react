@@ -11,13 +11,21 @@ import { Login } from "./components/Login/Login";
 import { ProtectedRoute } from "./components/ProtectedRoute/ProtectedRoute";
 import { Dashboard } from "./components/adminComponents/Dashboard/Dashboard";
 import ProductEdit from "./components/adminComponents/ProductEdit/ProductEdit";
+import { Typography } from "@mui/material";
 
 function App() {
   return (
     <>
       <Routes>
         <Route element={<PublicLayout />}>
-          <Route path="/" element={<h1>Bienvenido a Sophia</h1>} />
+          <Route
+            path="/"
+            element={
+              <Typography variant="h1" component="h1">
+                Bienvenido a Sophia
+              </Typography>
+            }
+          />
           <Route path="/products" element={<ItemListContainer />} />
           <Route path="/cart" element={<CartView />} />
           <Route path="/products/:id" element={<ItemDetailContainer />} />

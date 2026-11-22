@@ -1,19 +1,38 @@
 import "./ItemList.css";
 import { Link } from "react-router-dom";
 import Item from "../Item/Item";
+import { Grid, Typography } from "@mui/material";
 
 const ItemList = ({ products }) => {
   if (!products) {
-    return <p>no hay productos</p>;
+    return (
+      <Typography
+        component="h6"
+        variant="h6"
+        sx={{
+          display: "flex",
+          paddingBottom: "3rem",
+          justifyContent: "center",
+          alignItems: "center",
+        }}
+      >
+        No hay Productos
+      </Typography>
+    );
   }
   return (
-    <div className="products-container">
+    <Grid container spacing={4}>
       {products.map((product) => (
-        <Link to={`/products/${product.id}`} key={product.id}>
-          <Item {...product} />
-        </Link>
+        <Grid key={product.id} size={{ xs: 12, sm: 6, md: 4, lg: 3 }}>
+          <Link
+            to={`/products/${product.id}`}
+            style={{ textDecoration: "none", color: "inherit" }}
+          >
+            <Item {...product} variant="grid" />
+          </Link>
+        </Grid>
       ))}
-    </div>
+    </Grid>
   );
 };
 export default ItemList;
