@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link, NavLink, useLocation } from "react-router-dom";
 import { useCart } from "../context/CartContext";
 import { useState } from "react";
 
@@ -15,23 +15,25 @@ import {
   Badge,
 } from "@mui/material";
 
-import MenuIcon from "@mui/icons-material/Menu";
 import ShoppingCartOutlinedIcon from "@mui/icons-material/ShoppingCartOutlined";
 
 const Nav = () => {
   const { getTotalItems } = useCart();
   const totalItems = getTotalItems();
+  const navItems = [
+    { label: "Home", to: "/" },
+    { label: "Productos", to: "/products" },
+  ];
+  const { pathname } = useLocation();
+
+  const isRouteActive = (to) =>
+    to === "/" ? pathname === "/" : pathname.startsWith(to);
 
   const [anchorElNav, setAnchorElNav] = useState(null);
-
-  const handleOpenNavMenu = (event) => {
-    setAnchorElNav(event.currentTarget);
-  };
 
   const handleCloseNavMenu = () => {
     setAnchorElNav(null);
   };
-
   return (
     <AppBar position="static">
       <Container maxWidth="xl">
@@ -53,37 +55,46 @@ const Nav = () => {
           </Typography>
 
           {/* MENU MOBILE */}
-          <Box sx={{ flexGrow: 1, display: { xs: "flex", md: "none" } }}>
-            <IconButton
-              size="large"
-              color="inherit"
-              onClick={handleOpenNavMenu}
+          <Menu
+            anchorEl={anchorElNav}
+            open={Boolean(anchorElNav)}
+            onClose={handleCloseNavMenu}
+            anchorOrigin={{
+              vertical: "bottom",
+              horizontal: "left",
+            }}
+          >
+            <MenuItem
+              component={NavLink}
+              to="/"
+              end
+              selected={pathname === "/"}
+              onClick={handleCloseNavMenu}
+              sx={{ textDecoration: "none", color: "inherit" }}
             >
-              <MenuIcon />
-            </IconButton>
+              Home
+            </MenuItem>
 
-            <Menu
-              anchorEl={anchorElNav}
-              open={Boolean(anchorElNav)}
-              onClose={handleCloseNavMenu}
-              anchorOrigin={{
-                vertical: "bottom",
-                horizontal: "left",
-              }}
+            <MenuItem
+              component={NavLink}
+              to="/products"
+              selected={pathname.startsWith("/products")}
+              onClick={handleCloseNavMenu}
+              sx={{ textDecoration: "none", color: "inherit" }}
             >
-              <MenuItem onClick={handleCloseNavMenu}>
-                <Link to="/">Home</Link>
-              </MenuItem>
+              Productos
+            </MenuItem>
 
-              <MenuItem onClick={handleCloseNavMenu}>
-                <Link to="/products">Productos</Link>
-              </MenuItem>
-
-              <MenuItem onClick={handleCloseNavMenu}>
-                <Link to="/cart">Carrito ({totalItems})</Link>
-              </MenuItem>
-            </Menu>
-          </Box>
+            <MenuItem
+              component={NavLink}
+              to="/cart"
+              selected={pathname.startsWith("/cart")}
+              onClick={handleCloseNavMenu}
+              sx={{ textDecoration: "none", color: "inherit" }}
+            >
+              Carrito ({totalItems})
+            </MenuItem>
+          </Menu>
 
           {/* MENU DESKTOP */}
           <Box
@@ -93,20 +104,39 @@ const Nav = () => {
               gap: 2,
             }}
           >
-            <Button component={Link} to="/" color="inherit">
-              Home
-            </Button>
-
-            <Button component={Link} to="/products" color="inherit">
-              Productos
-            </Button>
+            {navItems.map((item) => {
+              const active = isRouteActive(item.to);
+              return (
+                <Button
+                  key={item.to}
+                  component={NavLink}
+                  to={item.to}
+                  end={item.to === "/"}
+                  color="inherit"
+                  sx={{
+                    fontWeight: active ? 700 : 400,
+                    borderBottom: active
+                      ? "2px solid currentColor"
+                      : "2px solid transparent",
+                    borderRadius: 0,
+                  }}
+                >
+                  {item.label}
+                </Button>
+              );
+            })}
           </Box>
 
           <IconButton
-            component={Link}
+            component={NavLink}
             to="/cart"
             color="inherit"
             aria-label={`Carrito con ${totalItems} productos`}
+            sx={{
+              bgcolor: pathname.startsWith("/cart")
+                ? "action.selected"
+                : "transparent",
+            }}
           >
             <Badge badgeContent={totalItems} color="error">
               <ShoppingCartOutlinedIcon />
