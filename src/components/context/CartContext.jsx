@@ -45,7 +45,7 @@ export const CartProvider = ({ children }) => {
     return cart.reduce((acc, element) => acc + element.price, 0);
   };
   const checkout = () => {
-    alert("su compra se ha realizado con exito");
+    alert("Su compra se ha realizado con exito");
     clearCart();
     navigate("/");
   };
